@@ -50,4 +50,12 @@ public class UserRepository {
     public int deleteUser(Long id) {
         return jdbcTemplate.update("CALL sp_delete_user(?)", id);
     }
+    
+    public Optional<User> getUsername(String username){
+    	List<User> users = jdbcTemplate.query("CALL sp_get_user_by_name(?)", userRowMapper,username);
+    	return users.stream().findFirst();
+    }
+    
+    
+    
 }
